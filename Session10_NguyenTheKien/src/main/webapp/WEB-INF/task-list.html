@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách công việc</title>
+  <style>
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h2>Danh sách công việc</h2>
+  <a class="button" th:href="@{/tasks/new}">Thêm công việc mới</a>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>Mã CV</th>
+    <th>Tên công việc</th>
+    <th>Hạn hoàn thành</th>
+    <th>Mức độ ưu tiên</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="task : ${tasks}">
+    <td th:text="${task.id}"></td>
+    <td th:text="${task.title}"></td>
+    <td th:text="${task.deadline}"></td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
